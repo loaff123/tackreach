@@ -1,5 +1,7 @@
 # TackReach
 
+[Open TackReach · 在线体验](https://loaff123.github.io/tackreach/) · [简体中文](#简体中文)
+
 Give a sailing class a target 1,800 metres ahead. Without a side limit, the fastest plan takes 1,031.43 seconds. It swings 474.93 metres off the centreline. Set a 400 m limit and the best second leg changes. The boat now needs 1,158.59 seconds.
 
 TackReach finds the earliest finish for **every ordered pair of velocity choices** and every single choice. It keeps the current moving the boat during a turn. The current can change several times, including halfway through the turn. Both the switch and finish can fall between whole seconds. An exact rational solver checks the full track against the corridor.
