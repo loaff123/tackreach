@@ -1,0 +1,13 @@
+{
+  "invarianceCases": 8,
+  "rejected": 41,
+  "allowed": [
+    "565080/1589",
+    "263000/227"
+  ],
+  "relaxed": [
+    "46645/98",
+    "7220/7"
+  ],
+  "returnAfterPassing": 16
+}

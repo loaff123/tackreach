@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2e40">
+<title>TackReach · Sailing lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="frame row">
+    <div class="brand">
+      <svg aria-hidden="true" width="36" height="35" viewBox="0 0 36 35">
+        <path fill="#9ef3d1" d="M1 23 20 1v22Z"/><path fill="#ffaf80" d="M23 7v16h11Z"/>
+        <path fill="white" d="M1 26h34l-6 6H6Z"/>
+      </svg>TackReach
+    </div>
+    <div class="group">
+      <button id="method" data-cn="原理">Method</button>
+      <button id="lang" lang="zh-CN">简中</button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <div class="heading row">
+    <div>
+      <p class="kicker" data-cn="帆船教学 · 请勿用于导航">Sailing lab · Not for navigation</p>
+      <h1 data-cn="变流中的最短航时">Fastest crossing in a changing current</h1>
+    </div>
+    <div class="group">
+      <select id="example" aria-label="Scenario">
+        <option value="demo" data-cn="变流航道">Changing current</option>
+        <option value="direct" data-cn="直航">Direct crossing</option>
+        <option value="blocked" data-cn="航道受限">Blocked passage</option>
+        <option value="drift" data-cn="转向漂移">Turn drift</option>
+        <option value="example" data-cn="NOAA 实测水流">NOAA currents</option>
+        <option value="custom" disabled data-cn="自定义">Custom</option>
+      </select>
+      <button id="reset" data-cn="重置">Reset</button>
+    </div>
+  </div>
+  <p id="origin"></p>
+  <div class="layout">
+    <section class="chart">
+      <div class="row">
+        <h2 data-cn="对地航迹">Ground track</h2>
+        <span class="tag" id="tag"></span>
+      </div>
+      <p id="axes" data-cn="→ 纵向（米） · ↓ 向右偏移（米） · 两轴独立缩放">→ Along (m) · ↓ Right (m) · Axes scaled independently</p>
+      <svg id="map" role="img" aria-describedby="axes chartText"></svg>
+      <div id="key" class="group">
+        <span data-cn="航行">Sailing</span><span data-cn="转向漂移">Turn drift</span><span data-cn="航道边界">Limits</span><span data-cn="流速切换">Current shift</span>
+      </div>
+      <p id="chartText"></p>
+      <div class="row player">
+        <label for="timeline" data-cn="航行时间">Elapsed</label>
+        <strong id="clock"></strong>
+      </div>
+      <input id="timeline" type="range" min="0" max="1000" value="0" step="1">
+      <div class="group jumps">
+        <button id="start" data-cn="起点">Start</button>
+        <button id="change" data-cn="转向">Turn</button>
+        <button id="arrivalJump" data-cn="终点">Finish</button>
+        <strong id="leg"></strong>
+      </div>
+      <div class="readout">
+        <div><span data-cn="纵向">Along</span><b id="along"></b></div>
+        <div><span data-cn="右偏">Right</span><b id="right"></b></div>
+        <div><span data-cn="水流（厘米/秒）">Current (cm/s)</span><b id="current"></b></div>
+      </div>
+    </section>
+    <div class="side">
+      <section>
+        <div class="row"><h2 data-cn="航线比较">Route comparison</h2><span id="count"></span></div>
+        <p id="status" role="status"></p>
+        <label for="route" data-cn="模式顺序与航时">Mode order and time</label>
+        <select id="route"></select>
+        <div class="stats">
+          <div><span data-cn="抵达用时">Arrival</span><strong id="arrival"></strong></div>
+          <div><span data-cn="最大侧偏">Peak offset</span><strong id="peak"></strong></div>
+        </div>
+        <p id="itinerary"></p>
+        <p id="free"></p>
+      </section>
+      <section>
+        <h2 data-cn="调整航程">Course settings</h2>
+        <form id="settings">
+          <div class="inputs">
+            <label><span data-cn="目标距离（米）">Distance (m)</span><input type="number" id="distance" required min="1" max="100000"></label>
+            <label><span data-cn="单侧限宽（米）">Limit per side (m)</span><input type="number" id="width" required min="0" max="50000"></label>
+            <label><span data-cn="转向耗时（秒）">Turn (s)</span><input type="number" id="turn" required min="0" max="600"></label>
+            <label><span data-cn="最短单段（秒）">Min per leg (s)</span><input type="number" id="min" required min="1" max="3600"></label>
+          </div>
+          <div class="group">
+            <button id="solve" class="primary" data-cn="重新计算">Recalculate</button>
+            <button id="edit" type="button" data-cn="编辑 JSON">Edit JSON</button>
+          </div>
+          <p id="dirty" hidden data-cn="当前仍显示上次结果。请重新计算。">Changes pending. Results still show the last run.</p>
+        </form>
+      </section>
+    </div>
+  </div>
+  <section class="details">
+    <h2 data-cn="航迹记录">Passage log</h2>
+    <p id="horizon"></p>
+    <div class="tables">
+      <div>
+        <h3 data-cn="关键时刻 · 秒和米">Events · seconds and metres</h3>
+        <table>
+          <thead><tr><th data-cn="时刻">Time</th><th data-cn="纵向">Along</th><th data-cn="右偏">Right</th><th data-cn="接下来">Next</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+        <p id="exact"></p>
+      </div>
+      <div>
+        <h3 data-cn="水流 · 厘米/秒">Current · cm/s</h3>
+        <table>
+          <thead><tr><th data-cn="截至（秒）">Until (s)</th><th data-cn="纵向">Along</th><th data-cn="右偏">Right</th></tr></thead>
+          <tbody id="phases"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 data-cn="对水速度 · 厘米/秒">Through water · cm/s</h3>
+        <table>
+          <thead><tr><th data-cn="模式">Mode</th><th data-cn="纵向">Along</th><th data-cn="右偏">Right</th></tr></thead>
+          <tbody id="modes"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="row files">
+    <div>
+      <h2 data-cn="输入与导出">Data and exports</h2>
+      <p data-cn="计算在页面内完成。导入仅重算输入。命令行可核验完整报告。">Calculated in this tab. Import reruns inputs. Use the CLI to verify reports.</p>
+    </div>
+    <div class="group">
+      <label class="upload"><span data-cn="导入">Import</span><input id="import" type="file" accept=".json,application/json"></label>
+      <button id="csv" data-cn="↓ CSV">↓ CSV</button>
+      <button class="primary" id="json" data-cn="↓ 报告 JSON">↓ Report JSON</button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+  </section>
+</main>
+<footer class="frame row"><span data-cn="教学模型 · 请勿用于导航">Teaching model · Not for navigation</span><a href="./LICENSE" download="LICENSE.txt" data-cn="MIT 许可">MIT License</a></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-cn="如何比较航线">Comparing passages</h2>
+  <p data-cn="目标在正前方，右偏为正。红虚线表示两侧允许的最大偏移，纵向不限。图中两轴比例不同，不可直接量取角度。">The target lies straight ahead. Right offsets are positive. Dashed limits constrain both sides, with no limit along the course. Axes use different scales, so angles are schematic.</p>
+  <p data-cn="每种模式给出固定的对水速度。全程可直航或变换一次模式。转向期间仅随水流漂移。模型不允许等待。水流在同一时刻处处相同，超过最后一段水流时限的方案不计。只按计划终点时刻计时，途中可以提前经过目标。">Each mode gives one velocity through water. Keep it throughout or switch once. During the turn, only the current moves the boat. Waiting is excluded. Current is uniform across the course and the final phase sets the deadline. Only the planned endpoint time counts. Passing the target earlier is allowed.</p>
+  <p data-cn="每种可行顺序保留最早到达的方案。试着减小单侧限宽，或对比取消边界后的最优方案。表中速度分量依次为纵向和向右。时间及距离显示值有舍入。">Each feasible order contributes its earliest arrival. Try reducing the lateral limit or comparing the fastest crossing without limits. Velocity components are along, then right. Time and distance displays are rounded.</p>
+  <p data-cn="模型忽略加速度、海况和障碍物。请勿据此导航。">The model omits acceleration, sea state and hazards. Never use it for navigation.</p>
+  <form method="dialog"><button data-cn="关闭">Close</button></form>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle" data-cn="编辑速度与航程">Edit velocities and course</h2>
+  <p data-cn="modes 为 1–32 个互异非零对水速度 [纵向, 右偏]。flow 为 1–12 段水流 [持续秒数, 纵向, 右偏]，每段 1–7200 秒。速度分量取 −2000 至 2000 厘米/秒。">Use 1–32 distinct nonzero modes [along, right]. Flow takes 1–12 rows of [duration, along, right], each lasting 1–7200 seconds. Velocities range from −2000 to 2000 cm/s per component.</p>
+  <p data-cn="distance 为 1–100000 米，width 为单侧 0–50000 米，turn 为 0–600 秒，min 为 1–3600 秒。全部用整数。">Set distance to 1–100000 m, width per side to 0–50000 m, turn to 0–600 s and min per leg to 1–3600 s. Use integers throughout.</p>
+  <label for="source" data-cn="输入 JSON">Input JSON</label>
+  <textarea id="source" rows="12" spellcheck="false"></textarea>
+  <p id="invalid" role="alert" hidden></p>
+  <div class="group"><button id="apply" class="primary" data-cn="计算">Calculate</button><button id="cancel" data-cn="取消">Cancel</button></div>
+</dialog>
+</body>
+</html>

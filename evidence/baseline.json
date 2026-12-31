@@ -1,0 +1,198 @@
+{
+  "seed": 849115,
+  "results": [
+    {
+      "style": "aligned",
+      "n": 80,
+      "feasible": 60,
+      "gridFeasible": 60,
+      "gridMatches": 60,
+      "bracketHits": 60,
+      "bracketMatches": 60,
+      "firstBracketLoss": null,
+      "gridWithinTenMetresOfTargetOnFeasible": 60,
+      "freeFeasible": 80,
+      "freeWinnerOutside": 32,
+      "corridorBlocks": 20,
+      "corridorDelays": 12,
+      "firstGridLoss": null
+    },
+    {
+      "style": "reversing",
+      "n": 80,
+      "feasible": 63,
+      "gridFeasible": 1,
+      "gridMatches": 0,
+      "bracketHits": 63,
+      "bracketMatches": 63,
+      "firstBracketLoss": null,
+      "gridWithinTenMetresOfTargetOnFeasible": 61,
+      "freeFeasible": 80,
+      "freeWinnerOutside": 41,
+      "corridorBlocks": 17,
+      "corridorDelays": 24,
+      "firstGridLoss": {
+        "index": 1,
+        "design": {
+          "distance": 784,
+          "min": 30,
+          "turn": 68,
+          "width": 319,
+          "modes": [
+            [
+              180,
+              -140
+            ],
+            [
+              180,
+              140
+            ],
+            [
+              145,
+              -70
+            ],
+            [
+              145,
+              70
+            ],
+            [
+              110,
+              0
+            ]
+          ],
+          "flow": [
+            [
+              480,
+              10,
+              81
+            ],
+            [
+              480,
+              -11,
+              -48
+            ],
+            [
+              480,
+              18,
+              41
+            ],
+            [
+              480,
+              5,
+              -78
+            ]
+          ]
+        },
+        "optimal": [
+          "227783/665",
+          "9064/19"
+        ],
+        "grid": null
+      }
+    },
+    {
+      "style": "axial",
+      "n": 80,
+      "feasible": 70,
+      "gridFeasible": 64,
+      "gridMatches": 22,
+      "bracketHits": 70,
+      "bracketMatches": 70,
+      "firstBracketLoss": null,
+      "gridWithinTenMetresOfTargetOnFeasible": 67,
+      "freeFeasible": 80,
+      "freeWinnerOutside": 53,
+      "corridorBlocks": 10,
+      "corridorDelays": 43,
+      "firstGridLoss": {
+        "index": 0,
+        "design": {
+          "distance": 776,
+          "min": 30,
+          "turn": 34,
+          "width": 564,
+          "modes": [
+            [
+              180,
+              -140
+            ],
+            [
+              180,
+              140
+            ],
+            [
+              145,
+              -70
+            ],
+            [
+              145,
+              70
+            ],
+            [
+              110,
+              0
+            ]
+          ],
+          "flow": [
+            [
+              480,
+              17,
+              0
+            ],
+            [
+              480,
+              18,
+              0
+            ],
+            [
+              480,
+              3,
+              0
+            ],
+            [
+              480,
+              -14,
+              0
+            ]
+          ]
+        },
+        "optimal": [
+          "38511/197",
+          "83720/197"
+        ],
+        "grid": 610
+      }
+    }
+  ],
+  "counterexample": {
+    "short": {
+      "distance": 75,
+      "width": 50,
+      "min": 30,
+      "turn": 0,
+      "modes": [
+        [
+          100,
+          100
+        ],
+        [
+          100,
+          -100
+        ]
+      ],
+      "flow": [
+        [
+          100,
+          0,
+          0
+        ]
+      ]
+    },
+    "optimal": [
+      "75/2",
+      "75/1"
+    ],
+    "refined30": null,
+    "refined5": 75
+  }
+}

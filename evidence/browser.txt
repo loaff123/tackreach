@@ -1,0 +1,4 @@
+Chromium 156.0.8078.79 /tackreach/
+{ width: 320, scans: 10, replays: 5, files: 7, errors: [] }
+{ width: 1280, scans: 10, replays: 5, files: 7, errors: [] }
+{ width: 390, scans: 10, replays: 5, files: 7, errors: [] }

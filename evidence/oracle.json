@@ -1,0 +1,37 @@
+{
+  "cases": 279,
+  "families": {
+    "arrival_plateau": 1,
+    "axial": 66,
+    "backward": 66,
+    "collinear": 66,
+    "direct": 1,
+    "drift": 1,
+    "long": 1,
+    "minimum": 1,
+    "one_m_short": 1,
+    "preset_blocked": 1,
+    "preset_demo": 1,
+    "preset_direct": 1,
+    "preset_drift": 1,
+    "preset_example": 1,
+    "reversal": 1,
+    "singular": 1,
+    "stall": 1,
+    "touch": 1,
+    "varied": 66
+  },
+  "max_distance_error_m": 3.637978807091713e-13,
+  "max_time_error_s": 2.4253192047278085e-12,
+  "rejected_1cm_error": true,
+  "results": {
+    "corridor_blocked": 52,
+    "corridor_slower": 11,
+    "direct": 50,
+    "feasible_choices": 642,
+    "mode_choices_checked": 2986,
+    "no_arrival": 81,
+    "two_legs": 96
+  },
+  "seed": 278153
+}

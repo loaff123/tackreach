@@ -1,0 +1,6 @@
+{
+  "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=currents&application=TackReach&begin_date=20250701%2000:00&end_date=20250701%2001:06&station=ca0101&time_zone=gmt&units=metric&format=json",
+  "bin": 14,
+  "records": 11,
+  "modes": 7
+}
